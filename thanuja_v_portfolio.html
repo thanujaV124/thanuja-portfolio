@@ -1,0 +1,327 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+--navy:#1a2744;--teal:#2a7f6f;--teal-light:#e8f4f1;--cream:#fafaf8;--text:#1a2744;--muted:#6b7280;--border:#e5e7eb;
+}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:#fff;line-height:1.6;}
+.page{max-width:860px;margin:0 auto;padding:0 24px 80px;}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;padding:56px 0 48px;border-bottom:1px solid var(--border);}
+.hero-name{font-family:'Lora',serif;font-size:38px;font-weight:600;color:var(--navy);line-height:1.1;margin-bottom:8px;}
+.hero-title{font-size:15px;font-weight:500;color:var(--teal);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;}
+.hero-bio{font-size:15px;color:var(--muted);line-height:1.75;max-width:480px;}
+.hero-img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--teal-light);}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+.tag{font-size:12px;padding:4px 12px;border-radius:20px;background:var(--teal-light);color:var(--teal);font-weight:500;}
+
+/* NAV PILLS */
+.nav{display:flex;gap:10px;flex-wrap:wrap;padding:28px 0 0;margin-bottom:8px;}
+.nav-btn{font-size:13px;padding:6px 16px;border-radius:20px;border:1px solid var(--border);background:#fff;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s;}
+.nav-btn:hover,.nav-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+
+/* SECTION */
+.section-label{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:36px 0 18px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+
+/* PROJECT GRID */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:22px;cursor:pointer;transition:all 0.15s;position:relative;overflow:hidden;}
+.card:hover{border-color:var(--teal);box-shadow:0 2px 12px rgba(42,127,111,0.1);}
+.card-accent{position:absolute;top:0;left:0;width:3px;height:100%;background:var(--teal);}
+.card-type{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:8px;}
+.card-title{font-family:'Lora',serif;font-size:17px;font-weight:600;color:var(--navy);margin-bottom:8px;line-height:1.3;}
+.card-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px;}
+.card-footer{display:flex;gap:8px;flex-wrap:wrap;}
+.pill{font-size:11px;padding:3px 10px;border-radius:10px;background:#f3f4f6;color:#6b7280;}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:100;align-items:center;justify-content:center;}
+.overlay.open{display:flex;}
+.modal{background:#fff;border-radius:16px;max-width:640px;width:90%;max-height:88vh;overflow-y:auto;padding:36px;}
+.modal-close{float:right;font-size:20px;cursor:pointer;color:var(--muted);background:none;border:none;font-family:inherit;line-height:1;}
+.modal-type{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:8px;}
+.modal-title{font-family:'Lora',serif;font-size:24px;font-weight:600;color:var(--navy);margin-bottom:16px;line-height:1.2;}
+.modal-section{margin-top:20px;}
+.modal-section h4{font-size:13px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;}
+.modal-section p,.modal-section li{font-size:14px;color:var(--text);line-height:1.7;}
+.modal-section ul{padding-left:18px;}
+.modal-section li{margin-bottom:6px;}
+.modal-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+.badge{font-size:12px;padding:4px 12px;border-radius:8px;background:var(--teal-light);color:var(--teal);font-weight:500;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px;}
+.about-card{background:#f9fafb;border-radius:10px;padding:20px;}
+.about-card h4{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:12px;}
+.about-card p,.about-card li{font-size:14px;color:var(--text);line-height:1.7;}
+.about-card ul{padding-left:16px;}
+
+/* CONTACT */
+.contact-row{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;}
+.contact-btn{font-size:13px;padding:10px 22px;border-radius:8px;border:1px solid var(--border);background:#fff;color:var(--text);cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:8px;}
+.contact-btn.primary{background:var(--navy);color:#fff;border-color:var(--navy);}
+
+@media(max-width:580px){
+.grid{grid-template-columns:1fr;}
+.hero{grid-template-columns:1fr;gap:20px;}
+.hero-img{width:80px;height:80px;}
+.about-grid{grid-template-columns:1fr;}
+}
+</style>
+
+<div class="page">
+  <div class="hero">
+    <div>
+      <div class="hero-title">Instructional Designer</div>
+      <div class="hero-name">Thanuja V</div>
+      <div class="hero-bio">Passionate about designing engaging, learner-centred experiences — from ILT lesson plans and eLearning storyboards to assessment frameworks and curriculum maps. Committed to bridging the gap between content expertise and meaningful learning outcomes.</div>
+      <div class="hero-tags">
+        <span class="tag">ADDIE Model</span>
+        <span class="tag">Bloom's Taxonomy</span>
+        <span class="tag">eLearning Design</span>
+        <span class="tag">Curriculum Development</span>
+        <span class="tag">Needs Analysis</span>
+      </div>
+    </div>
+    <img src="/mnt/user-data/uploads/Thanuja_V.jpeg" alt="Thanuja V" class="hero-img" onerror="this.style.display='none'">
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn active" onclick="filter('all',this)">All Projects</button>
+    <button class="nav-btn" onclick="filter('ILT',this)">ILT</button>
+    <button class="nav-btn" onclick="filter('eLearning',this)">eLearning</button>
+    <button class="nav-btn" onclick="filter('Assessment',this)">Assessment</button>
+    <button class="nav-btn" onclick="filter('Curriculum',this)">Curriculum</button>
+    <button class="nav-btn" onclick="filter('About',this)">About</button>
+  </div>
+
+  <div id="projects-section">
+    <div class="section-label">Portfolio — 10 Work Samples</div>
+    <div class="grid" id="card-grid">
+
+      <div class="card" data-cat="ILT" onclick="openModal(0)">
+        <div class="card-accent"></div>
+        <div class="card-type">ILT · Lesson Plan</div>
+        <div class="card-title">Coding & Robotics for Young Learners</div>
+        <div class="card-desc">A 90-minute instructor-led lesson plan for grades 4–6 introducing block-based coding and basic robotics concepts using hands-on activities.</div>
+        <div class="card-footer"><span class="pill">STEM</span><span class="pill">K-12</span><span class="pill">Hands-on</span></div>
+      </div>
+
+      <div class="card" data-cat="eLearning" onclick="openModal(1)">
+        <div class="card-accent"></div>
+        <div class="card-type">eLearning · Storyboard</div>
+        <div class="card-title">Workplace Safety Induction Module</div>
+        <div class="card-desc">A fully scripted 6-slide eLearning storyboard covering on-site safety protocols for new employees, with branching scenarios and knowledge checks.</div>
+        <div class="card-footer"><span class="pill">Corporate</span><span class="pill">Articulate</span><span class="pill">Branching</span></div>
+      </div>
+
+      <div class="card" data-cat="Assessment" onclick="openModal(2)">
+        <div class="card-accent"></div>
+        <div class="card-type">Assessment · Design Sample</div>
+        <div class="card-title">Competency-Based Assessment Framework</div>
+        <div class="card-desc">An end-to-end assessment design using Bloom's Taxonomy levels — from recall to synthesis — for a digital literacy programme targeting adult learners.</div>
+        <div class="card-footer"><span class="pill">Bloom's</span><span class="pill">Adult Learning</span><span class="pill">Rubrics</span></div>
+      </div>
+
+      <div class="card" data-cat="Curriculum" onclick="openModal(3)">
+        <div class="card-accent"></div>
+        <div class="card-type">Curriculum · Map</div>
+        <div class="card-title">K–8 STEM Curriculum Scope & Sequence</div>
+        <div class="card-desc">A structured curriculum map outlining learning progressions, topic threads, and cross-curricular links for a K–8 integrated STEM programme.</div>
+        <div class="card-footer"><span class="pill">Curriculum Design</span><span class="pill">K-8</span><span class="pill">STEM</span></div>
+      </div>
+
+      <div class="card" data-cat="eLearning" onclick="openModal(4)">
+        <div class="card-accent"></div>
+        <div class="card-type">eLearning · Microlearning</div>
+        <div class="card-title">5-Minute Microlearning: Growth Mindset</div>
+        <div class="card-desc">A bite-sized digital module designed for busy professionals, using scenario-based learning and a single, focused learning objective.</div>
+        <div class="card-footer"><span class="pill">Microlearning</span><span class="pill">L&D</span><span class="pill">Scenario-based</span></div>
+      </div>
+
+      <div class="card" data-cat="ILT" onclick="openModal(5)">
+        <div class="card-accent"></div>
+        <div class="card-type">ILT · Facilitator Guide</div>
+        <div class="card-title">Communication Skills Workshop Guide</div>
+        <div class="card-desc">A detailed facilitator's guide for a half-day soft-skills workshop, including timing cues, discussion prompts, activity instructions, and debrief questions.</div>
+        <div class="card-footer"><span class="pill">Soft Skills</span><span class="pill">Workshop</span><span class="pill">Facilitation</span></div>
+      </div>
+
+      <div class="card" data-cat="Assessment" onclick="openModal(6)">
+        <div class="card-accent"></div>
+        <div class="card-type">Assessment · Rubric Design</div>
+        <div class="card-title">Project-Based Learning Rubric</div>
+        <div class="card-desc">An analytic rubric designed for evaluating student projects in a robotics challenge, covering collaboration, design thinking, and technical execution.</div>
+        <div class="card-footer"><span class="pill">PBL</span><span class="pill">Rubric</span><span class="pill">Robotics</span></div>
+      </div>
+
+      <div class="card" data-cat="Curriculum" onclick="openModal(7)">
+        <div class="card-accent"></div>
+        <div class="card-type">Curriculum · Needs Analysis</div>
+        <div class="card-title">Training Needs Analysis Report</div>
+        <div class="card-desc">A structured TNA report identifying skill gaps, target learner profiles, and recommended learning interventions for an onboarding programme.</div>
+        <div class="card-footer"><span class="pill">TNA</span><span class="pill">Onboarding</span><span class="pill">Gap Analysis</span></div>
+      </div>
+
+      <div class="card" data-cat="eLearning" onclick="openModal(8)">
+        <div class="card-accent"></div>
+        <div class="card-type">eLearning · Game-Based Learning</div>
+        <div class="card-title">Quiz Quest: Financial Literacy Game Design</div>
+        <div class="card-desc">A gamified learning design document for a financial literacy module featuring levels, badges, leaderboards, and formative quizzes to drive engagement.</div>
+        <div class="card-footer"><span class="pill">Gamification</span><span class="pill">K-12</span><span class="pill">Finance</span></div>
+      </div>
+
+      <div class="card" data-cat="ILT" onclick="openModal(9)">
+        <div class="card-accent"></div>
+        <div class="card-type">ILT · Slide Deck Design</div>
+        <div class="card-title">Visual Design Principles for Educators</div>
+        <div class="card-desc">A presenter-ready slide deck outline built on Mayer's Multimedia Learning Principles, designed for a teacher professional development session.</div>
+        <div class="card-footer"><span class="pill">Visual Design</span><span class="pill">PD Session</span><span class="pill">Mayer's Principles</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="about-section" style="display:none">
+    <div class="section-label">About Thanuja</div>
+    <div class="about-grid">
+      <div class="about-card">
+        <h4>Skills</h4>
+        <ul>
+          <li>Instructional Design (ADDIE, SAM)</li>
+          <li>eLearning storyboarding & scripting</li>
+          <li>Curriculum mapping & lesson planning</li>
+          <li>Assessment & rubric design</li>
+          <li>Learning Needs Analysis</li>
+          <li>Facilitation & trainer support</li>
+        </ul>
+      </div>
+      <div class="about-card">
+        <h4>Tools & Frameworks</h4>
+        <ul>
+          <li>Articulate Storyline / Rise</li>
+          <li>Canva, Google Slides</li>
+          <li>Bloom's Taxonomy</li>
+          <li>Mayer's Multimedia Principles</li>
+          <li>Kirkpatrick's Evaluation Model</li>
+          <li>Agile / Iterative Design</li>
+        </ul>
+      </div>
+      <div class="about-card">
+        <h4>Education</h4>
+        <p>Background in Education & Learning Design with a focus on K–12 and corporate training contexts.</p>
+      </div>
+      <div class="about-card">
+        <h4>Interests</h4>
+        <p>STEM education, technology-enhanced learning, inclusive design, and building learner-centred environments that spark curiosity.</p>
+      </div>
+    </div>
+    <div class="contact-row">
+      <button class="contact-btn primary" onclick="sendPrompt('Generate a professional bio paragraph for Thanuja V as an instructional designer')">Generate Bio ↗</button>
+      <button class="contact-btn" onclick="sendPrompt('What else should Thanuja add to her instructional design portfolio?')">Portfolio tips ↗</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+const projects=[
+{type:"ILT · Lesson Plan",title:"Coding & Robotics for Young Learners",overview:"A 90-minute instructor-led lesson designed for Grades 4–6, introducing block-based programming logic and the fundamentals of robotics through collaborative, hands-on activities.",objectives:["Understand what an algorithm is and why it matters","Create a simple sequence of commands using block-based coding","Build and test a basic robot movement using a kit or simulation","Reflect on the design process and troubleshoot errors collaboratively"],structure:[{phase:"Warm-up (10 min)",desc:"'Robot Simon Says' – students give verbal instructions to a peer pretending to be a robot. Highlights the need for precise, sequenced commands."},
+{phase:"Direct Instruction (15 min)",desc:"Introduction to algorithms and loops. Visual slides with real-world analogies (recipe = algorithm)."},
+{phase:"Guided Practice (25 min)",desc:"Students use Scratch or code.org to complete a structured challenge with step-by-step support."},
+{phase:"Collaborative Activity (30 min)",desc:"Teams of 3 build a robot (or simulate in Tinkercad) to complete a mini maze challenge."},
+{phase:"Debrief & Reflection (10 min)",desc:"Exit ticket: 'One thing I coded, one thing I'd improve.' Group share-out."}],tools:["Scratch / code.org","Lego Mindstorms or Tinkercad","Whiteboard for flowcharts"],tags:["STEM","K-12","Bloom's Taxonomy","Hands-on Learning"]},
+
+{type:"eLearning · Storyboard",title:"Workplace Safety Induction Module",overview:"A 6-screen eLearning storyboard designed for new employees in a manufacturing or office environment. Uses scenario-based learning and branching logic to build safety awareness.",objectives:["Identify the three levels of workplace hazards","Know the correct PPE for different zones","Follow the emergency evacuation procedure","Report a near-miss accurately using the portal"],structure:[{phase:"Screen 1 – Welcome & Context",desc:"Narrator introduces the learner to their first day. Sets stakes: 'Your decisions will keep you — and your team — safe.'"},
+{phase:"Screen 2 – Hazard Identification",desc:"Drag-and-drop activity: identify 5 hazards hidden in an office photo."},
+{phase:"Screen 3 – PPE Selection Branching",desc:"Learner chooses PPE for three scenarios. Wrong choice → consequence animation + explanation."},
+{phase:"Screen 4 – Emergency Procedure",desc:"Step-by-step animated walkthrough of evacuation route. Clickable hotspots."},
+{phase:"Screen 5 – Near-Miss Reporting",desc:"Simulated portal form. Learner fills in a near-miss report with guided prompts."},
+{phase:"Screen 6 – Knowledge Check",desc:"5 multiple-choice questions. Score ≥80% to proceed. Feedback on all options."}],tools:["Articulate Storyline 360","Branching scenario logic","On-screen narrator + captions"],tags:["Corporate L&D","Branching","Articulate","Safety"]},
+
+{type:"Assessment · Design Sample",title:"Competency-Based Assessment Framework",overview:"A full assessment design document for a 6-week digital literacy programme for adult learners, mapped to Bloom's Taxonomy across cognitive levels — from recall through to evaluation.",objectives:["Apply Bloom's levels to real assessment tasks","Use a mix of formative and summative instruments","Provide actionable feedback aligned to rubrics"],structure:[{phase:"Level 1 – Remember",desc:"Weekly flashcard quizzes on key terms (digital tools, data safety)."},
+{phase:"Level 2 – Understand",desc:"Short reflective journal entry: 'How did I use a digital tool this week?'"},
+{phase:"Level 3 – Apply",desc:"Practical task: Create a folder structure and shared document with correct permissions."},
+{phase:"Level 4 – Analyse",desc:"Case study: Review a fictional company's digital workflow and spot inefficiencies."},
+{phase:"Level 5 – Evaluate",desc:"Peer review a classmate's workflow using a structured rubric."},
+{phase:"Level 6 – Create",desc:"Capstone: Design a personal digital productivity system and present it."}],tools:["Bloom's Taxonomy","Analytic rubrics","Peer assessment forms"],tags:["Adult Learning","Bloom's Taxonomy","Rubrics","Formative & Summative"]},
+
+{type:"Curriculum · Map",title:"K–8 STEM Curriculum Scope & Sequence",overview:"A longitudinal curriculum document mapping STEM learning progressions from Kindergarten through Grade 8, with clear strand continuity, cross-curricular connections, and increasing cognitive demand.",objectives:["Ensure vertical alignment of concepts year-on-year","Connect STEM strands with Maths, Science, and English","Identify prerequisite knowledge for each grade level"],structure:[{phase:"Strand 1 – Engineering Design",desc:"K–2: Build and test. 3–5: Design cycle. 6–8: Full project-based engineering challenges."},
+{phase:"Strand 2 – Computational Thinking",desc:"K–2: Sequencing & patterns. 3–5: Algorithms. 6–8: Coding in Python/Scratch."},
+{phase:"Strand 3 – Data & Measurement",desc:"K–2: Sorting & counting. 3–5: Graphs & surveys. 6–8: Data analysis & statistics."},
+{phase:"Cross-Curricular Links",desc:"English: Technical writing in all grades. Maths: Applied numeracy. Science: Hypothesis and testing."},
+{phase:"Assessment Touchpoints",desc:"Formative checkpoints at end of each unit; summative at semester close."}],tools:["Curriculum mapping template","Backward design (UbD)","Standards alignment (NGSS / NCF)"],tags:["K-8","Curriculum Design","STEM","Scope & Sequence"]},
+
+{type:"eLearning · Microlearning",title:"5-Minute Microlearning: Growth Mindset",overview:"A single-objective, mobile-first microlearning module for busy professionals. Focuses on one scenario: responding to setbacks with a growth mindset vs a fixed mindset.",objectives:["Distinguish between a fixed and growth mindset response","Practice a reframe technique in a realistic scenario"],structure:[{phase:"Hook (30 sec)",desc:"'Your manager just rejected your proposal. What do you do next?' — two animated choices."},
+{phase:"Concept Burst (60 sec)",desc:"Infographic-style slide: Fixed vs Growth mindset — side-by-side comparison with real examples."},
+{phase:"Scenario Branch (2 min)",desc:"Learner picks a response in three micro-situations. Immediate feedback + short tip for each."},
+{phase:"Reflection Prompt (30 sec)",desc:"'Type one situation where you can try a growth mindset this week.'"},
+{phase:"Summary Card (30 sec)",desc:"3-point visual summary. Share button for team Slack/Teams."}],tools:["Rise 360","Mobile-responsive layout","Single learning objective format"],tags:["Microlearning","L&D","Mobile-first","Growth Mindset"]},
+
+{type:"ILT · Facilitator Guide",title:"Communication Skills Workshop Guide",overview:"A complete facilitator's guide for a 3-hour in-person workshop on effective communication. Includes session flow, timing, activity instructions, materials list, and debrief guides.",objectives:["Facilitate confidently without reading from slides","Manage time and energy across a 3-hour session","Handle difficult discussions and keep the room engaged"],structure:[{phase:"Pre-session Setup (15 min)",desc:"Room layout, materials check, icebreaker prep. Parking lot flipchart."},
+{phase:"Module 1 – Listening (45 min)",desc:"Activity: Active Listening Pairs. Debrief: What made it hard to listen?"},
+{phase:"Module 2 – Non-verbal Cues (40 min)",desc:"Video clip analysis + group role-play. Facilitator note: watch for shy participants."},
+{phase:"Module 3 – Feedback (50 min)",desc:"SBI Model (Situation–Behaviour–Impact) practice. Peer triads with observer role."},
+{phase:"Wrap-up & Action Planning (30 min)",desc:"Individual action cards: 1 thing I'll do differently this week. Gallery walk."}],tools:["Facilitator script","Timing cue cards","Activity handouts & role-play cards"],tags:["Soft Skills","Facilitation","Workshop Design","Communication"]},
+
+{type:"Assessment · Rubric Design",title:"Project-Based Learning Rubric",overview:"An analytic rubric for assessing student teams in a Grade 6–8 robotics challenge, covering four competency domains rated on a 4-point scale.",objectives:["Provide transparent, fair criteria before the project begins","Enable self and peer assessment at checkpoints","Give actionable feedback at each level"],structure:[{phase:"Domain 1 – Design Thinking",desc:"4: Shows iterative design with documented pivots. 1: No design process evident."},
+{phase:"Domain 2 – Technical Build",desc:"4: Robot completes all tasks reliably. 1: Robot non-functional."},
+{phase:"Domain 3 – Collaboration",desc:"4: Clear evidence of shared leadership and equitable contribution. 1: One person dominated."},
+{phase:"Domain 4 – Presentation",desc:"4: Clear explanation of design choices with reflective evaluation. 1: Unable to explain choices."},
+{phase:"Self-Assessment Add-on",desc:"Learners rate themselves on each domain before teacher scoring. Discrepancy = rich discussion."}],tools:["4-point analytic rubric","Peer assessment form","Reflection prompt sheet"],tags:["PBL","Rubric Design","Robotics","K-12","Self-assessment"]},
+
+{type:"Curriculum · Needs Analysis",title:"Training Needs Analysis Report",overview:"A sample TNA report for a fictional company's onboarding programme, covering data collection methods, identified skill gaps, learner profiles, and recommended interventions.",objectives:["Demonstrate systematic gap analysis before design","Prioritise which gaps to address first","Recommend the most appropriate learning modalities"],structure:[{phase:"Step 1 – Stakeholder Interviews",desc:"Key questions asked of managers and HR leads. Summary of themes."},
+{phase:"Step 2 – Learner Survey",desc:"10-question survey to new joiners about their confidence levels on key tasks."},
+{phase:"Step 3 – Observation & Data Review",desc:"Error rate data from first 30 days on the job analysed for patterns."},
+{phase:"Step 4 – Gap Table",desc:"Matrix: Current state vs Desired state across 8 competency areas."},
+{phase:"Step 5 – Recommendations",desc:"3 priority gaps → matched to eLearning, ILT, or job aid. Rationale provided."}],tools:["Survey tool (Google Forms)","Interview guide","Gap analysis matrix"],tags:["TNA","Needs Analysis","Onboarding","Strategic L&D"]},
+
+{type:"eLearning · Game-Based Design",title:"Quiz Quest: Financial Literacy Game Design",overview:"A full game design document (GDD) for a financial literacy eLearning game aimed at secondary school students. Covers game mechanics, level structure, reward logic, and learning alignment.",objectives:["Explain budgeting, saving, and basic investing concepts","Use game mechanics to build intrinsic motivation","Align each level to a specific learning outcome"],structure:[{phase:"Level 1 – Budget Builder",desc:"Players allocate a monthly income across needs, wants, and savings. Instant feedback on choices."},
+{phase:"Level 2 – The Savings Vault",desc:"Compound interest simulator. Players see their savings grow over 10 virtual years."},
+{phase:"Level 3 – Market Mayhem",desc:"Simplified stock market mini-game. Players react to headlines and see portfolio impact."},
+{phase:"Rewards System",desc:"Badges: 'Smart Saver', 'Debt-Free Hero'. Leaderboard (opt-in). Streak tracker."},
+{phase:"Assessment Alignment",desc:"Each level ends with 3 reflective questions mapped to the specific learning outcome."}],tools:["Game Design Document (GDD)","Articulate Storyline / Lectora","Gamification framework"],tags:["Gamification","K-12","Financial Literacy","Engagement"]},
+
+{type:"ILT · Slide Deck Design",title:"Visual Design Principles for Educators",overview:"A presenter-ready slide deck outline for a 45-minute teacher professional development session on applying Mayer's Multimedia Learning Principles to classroom presentations.",objectives:["Explain Mayer's 12 Multimedia Principles in plain language","Identify common slide design mistakes","Redesign a 'before' slide using at least 3 principles"],structure:[{phase:"Opening (5 min)",desc:"Show two slides of identical content — cluttered vs clean. Poll: Which one would you learn from?"},
+{phase:"Principle Showcase (20 min)",desc:"6 key principles shown with Before/After examples: Coherence, Signalling, Redundancy, Contiguity, Segmenting, Personalisation."},
+{phase:"Practice Activity (15 min)",desc:"Pairs receive a bad slide and redesign it. Then share with another pair and give feedback."},
+{phase:"Wrap-up (5 min)",desc:"One-slide summary: 'Your Visual Design Cheat Sheet'. Participants take a photo to keep."}],tools:["Google Slides / PowerPoint","Mayer's Multimedia Learning (2009)","Canva for redesign activity"],tags:["Visual Design","Teacher PD","Mayer's Principles","Presentation Skills"]}
+];
+
+function filter(cat,btn){
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const ps=document.getElementById('projects-section');
+  const as=document.getElementById('about-section');
+  if(cat==='About'){ps.style.display='none';as.style.display='block';return;}
+  ps.style.display='block';as.style.display='none';
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'block':'none';
+  });
+}
+
+function openModal(i){
+  const p=projects[i];
+  let html=`<button class="modal-close" onclick="document.getElementById('overlay').classList.remove('open')">✕</button>
+  <div class="modal-type">${p.type}</div>
+  <div class="modal-title">${p.title}</div>
+  <div class="modal-section"><h4>Overview</h4><p>${p.overview}</p></div>
+  <div class="modal-section"><h4>Learning Objectives</h4><ul>${p.objectives.map(o=>`<li>${o}</li>`).join('')}</ul></div>
+  <div class="modal-section"><h4>Structure</h4><ul>`;
+  p.structure.forEach(s=>{html+=`<li><strong>${s.phase}:</strong> ${s.desc}</li>`;});
+  html+=`</ul></div><div class="modal-section"><h4>Tools & Approaches</h4><ul>${p.tools.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+  <div class="modal-tags">${p.tags.map(t=>`<span class="badge">${t}</span>`).join('')}</div>`;
+  document.getElementById('modal').innerHTML=html;
+  document.getElementById('overlay').classList.add('open');
+}
+
+function closeModal(e){
+  if(e.target===document.getElementById('overlay'))document.getElementById('overlay').classList.remove('open');
+}
+</script>
